@@ -1,0 +1,27 @@
+{
+  "name": "five-crystals",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node tests/gameplay.mjs",
+    "offline": "tsc --noEmit && vite build --mode offline"
+  },
+  "dependencies": {
+    "@fontsource/bree-serif": "^5.2.0",
+    "@fontsource/mitr": "^5.2.0",
+    "@fontsource/nunito": "^5.2.0",
+    "phaser": "3.90.0",
+    "pixelfx": "https://codeload.github.com/patch-gg/pixelfx/tar.gz/5294518ce7c72e48b6100a744596e0acf57f2826"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.56.0",
+    "prettier": "^3.10.3",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.1",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}
