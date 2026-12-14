@@ -6,13 +6,40 @@
     <meta name="theme-color" content="#14272c" />
     <title>Legend of the Five Crystals · Emerald Forest</title>
     <link rel="icon" href="data:," />
+    <style>
+      #loading{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(ellipse at 50% 35%,#1d3a3a 0%,#0b1a24 55%,#050d14 100%);color:#e8f5e9;font-family:system-ui,sans-serif;text-align:center;padding:20px}
+      #loading[hidden]{display:none}
+      .crystals{display:flex;gap:14px;align-items:flex-end;height:90px}
+      .crystal{width:26px;background:linear-gradient(180deg,#adffd3,#18bd6d 55%,#11674b);clip-path:polygon(50% 0,100% 30%,82% 100%,18% 100%,0 30%);animation:float 1.6s ease-in-out infinite}
+      .crystal:nth-child(1){height:44px;opacity:.75}
+      .crystal:nth-child(2){height:64px;animation-delay:.15s;opacity:.9}
+      .crystal:nth-child(3){height:88px;animation-delay:.3s}
+      .crystal:nth-child(4){height:64px;animation-delay:.45s;opacity:.9}
+      .crystal:nth-child(5){height:44px;animation-delay:.6s;opacity:.75}
+      @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+      #loading h1{margin:6px 0 0;font-size:clamp(24px,6vw,40px);color:#ffeb67;text-shadow:0 2px 18px #f7a42166}
+      #loading .sub{color:#9fd8b4;font-size:clamp(14px,3.5vw,18px)}
+      .loadbar{width:min(420px,84vw);height:12px;background:#ffffff1c;border:1px solid #47eb9c55;border-radius:20px;overflow:hidden}
+      .loadbar i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#18bd6d,#47eb9c,#adffd3);animation:load 2.4s ease-in-out infinite}
+      @keyframes load{0%{width:8%}55%{width:72%}100%{width:96%}}
+      #loading .tip{color:#8fb8a5;font-size:14px;min-height:20px}
+    </style>
   </head>
   <body>
     <main id="stage" aria-label="Emerald Forest"><div id="game"></div></main>
     <div id="hud"></div>
     <div id="loading">
-      <strong>Legend of the Five Crystals</strong><progress value="0" max="1"></progress>
+      <div class="crystals"><div class="crystal"></div><div class="crystal"></div><div class="crystal"></div><div class="crystal"></div><div class="crystal"></div></div>
+      <h1>Legend of the Five Crystals</h1>
+      <div class="sub">ป่ามรกต Emerald Forest</div>
+      <div class="loadbar"><i></i></div>
+      <div class="tip">กำลังโหลดเกม…</div>
+      <div class="tip" id="loadTip">เก็บคริสตัลม่วงให้ครบ 3 ชิ้น แล้วสู้กับ Ancient Treant</div>
     </div>
+    <script>
+      const tips=['เก็บคริสตัลม่วงให้ครบ 3 ชิ้น แล้วสู้กับ Ancient Treant','Frost Nova แช่แข็งศัตรูรอบตัว ใช้ตอนโดนล้อม','Blink วาร์ปหนีได้ อย่าเก็บไว้จนตาย','เปิดหีบสมบัติได้ทองกับยาเพิ่มพลัง','บอสเรียกเถาวัลย์จากพื้น เห็นวงเตือนให้รีบหลบ']
+      let ti=0;setInterval(()=>{const el=document.getElementById('loadTip');if(el)el.textContent=tips[++ti%tips.length]},2600)
+    </script>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
